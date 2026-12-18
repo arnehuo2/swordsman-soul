@@ -1,3 +1,18 @@
+# Swordsman Soul
+
+本仓库基于 [长风 · Long Wind](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 进行二次开发。下方保留了原作者的项目介绍，试玩链接指向上游版本。源码和第三方素材的使用说明见 [LICENSE](LICENSE) 和 [CREDITS.md](CREDITS.md)。
+
+使用 Node.js 22.12+，在仓库根目录运行以下命令。
+
+```sh
+npm ci
+npm run dev
+```
+
+打开 http://127.0.0.1:5173/ 即可试玩。运行 `npm test` 检查玩法逻辑，运行 `npm run build` 生成 `dist/`。如需发布，可在配置好 GitHub Pages 后手动运行 `Deploy to GitHub Pages` 工作流。
+
+---
+
 <div align="center">
 
 # 长风 · Long Wind
