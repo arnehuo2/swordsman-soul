@@ -1,6 +1,10 @@
 # Swordsman Soul
 
-本仓库基于 [长风 · Long Wind](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 进行二次开发。下方保留了原作者的项目介绍，试玩链接指向上游版本。源码和第三方素材的使用说明见 [LICENSE](LICENSE) 和 [CREDITS.md](CREDITS.md)。
+[▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [加入永久 QQ 群](#社区交流)
+
+想玩更多免费小游戏？访问 [51arena.com · F小游戏](https://www.51arena.com/)，在浏览器里挑选喜欢的游戏，打开就能玩。
+
+本仓库基于 [长风 · Long Wind](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 进行二次开发。下方保留了原作者的项目介绍。源码和第三方素材的使用说明见 [LICENSE](LICENSE) 和 [CREDITS.md](CREDITS.md)。
 
 使用 Node.js 22.12+，在仓库根目录运行以下命令。
 
@@ -20,8 +24,6 @@ npm run dev
 **一个在浏览器里运行的实时武侠动作游戏 —— 全部代码由 Claude Opus 5.5 编写，第一版在一天一夜里完成**
 
 *A real-time wuxia action game in the browser. Every line of code written by Claude Opus 5.5 — the first playable version in about a day.*
-
-### [▶ 在线试玩 Play in browser](https://jbang2004.github.io/long-wind/)
 
 <img src="docs/media/steppe.jpg" width="100%" alt="第一章 长风：黄昏草原">
 
@@ -106,13 +108,13 @@ npm run build    # 静态站点输出到 dist/
 
 推荐桌面版 Chrome / Edge，独立显卡更佳；卡顿时在暂停菜单切到"流畅"。
 
-## 交流群
+## 社区交流
 
-想一起聊 AI 做游戏的过程、交流经验的，欢迎扫码加入微信群「AI 大航海时代」：
+欢迎加入永久 QQ 群 **51arena免费游戏**，分享通关技巧、反馈游戏问题，或聊聊如何参与二次开发。
 
-<img src="docs/media/wechat-group.png" alt="微信群二维码：AI 大航海时代" width="260">
+用 QQ 扫描下方二维码，或搜索群号 **1130184126** 加入。
 
-> 当前二维码图片标注为 7 天内有效（2026 年 12 月 6 日前）。过期或无法扫码时，请[在 GitHub 提交入群邀请申请](https://github.com/jbang2004/long-wind/issues/new?title=%E7%94%B3%E8%AF%B7%E5%BE%AE%E4%BF%A1%E7%BE%A4%E9%82%80%E8%AF%B7)，作者会在 Issue 中回复。请勿在公开 Issue 中填写手机号、微信号等个人信息。
+<img src="docs/media/qq-group.png" alt="51arena免费游戏 QQ 群二维码，群号 1130184126" width="285">
 
 ---
 
