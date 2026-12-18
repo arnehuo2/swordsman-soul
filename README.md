@@ -1,141 +1,70 @@
 # Swordsman Soul
 
-[▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [加入永久 QQ 群](#社区交流)
+**本项目使用 OpenAI Codex 进行二次开发。** 本仓库从 [jbang2004/long-wind（长风）](https://github.com/jbang2004/long-wind) 的[提交 `2f0755c`](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 起步，游戏的三章场景、战斗系统和触屏操作均来自上游。后续开发在 [arnehuo2/swordsman-soul](https://github.com/arnehuo2/swordsman-soul) 独立进行。
 
-想玩更多免费小游戏？访问 [51arena.com · F小游戏](https://www.51arena.com/)，在浏览器里挑选喜欢的游戏，打开就能玩。
+[▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [操作指南](#操作指南) · [本地开发](#本地开发) · [加入永久 QQ 群](#社区交流)
 
-本仓库基于 [长风 · Long Wind](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 进行二次开发。下方保留了原作者的项目介绍。源码和第三方素材的使用说明见 [LICENSE](LICENSE) 和 [CREDITS.md](CREDITS.md)。
+从黄昏的草原出发，穿过雨夜竹林，最后在江南长街的戏台前决战。Swordsman Soul 是一款第三人称武侠动作游戏，电脑和手机浏览器都能直接玩。
 
-使用 Node.js 22.12+，在仓库根目录运行以下命令。
+<img src="docs/media/steppe.jpg" width="100%" alt="第一章长风，剑客站在黄昏的草原上">
 
-```sh
+<img src="docs/media/bamboo.jpg" width="49.5%" alt="第二章竹林夜雨"> <img src="docs/media/town.jpg" width="49.5%" alt="第三章长街灯火">
+
+## 选择章节
+
+| 试玩入口 | 场景 | 首领 |
+| --- | --- | --- |
+| [第一章 · 长风](https://arnehuo2.github.io/swordsman-soul/?level=steppe) | 夕阳下的草原、孤树与石碑 | 断刀客 |
+| [第二章 · 竹林夜雨](https://arnehuo2.github.io/swordsman-soul/?level=bamboo) | 雷雨中的竹林、水洼与石灯笼 | 会隐身闪现的夜枭 |
+| [第三章 · 长街灯火](https://arnehuo2.github.io/swordsman-soul/?level=town) | 灯笼映照的古镇、石桥与戏台 | 寒山客 |
+
+第一次交手时，先锁定对手，观察他出招的节奏。在刀刃即将命中时按下格挡，就能触发弹反。等对手架势崩溃，再抓住机会近身处决。
+
+## 操作指南
+
+| 动作 | 键鼠 | 触屏 |
+| --- | --- | --- |
+| 移动 / 疾跑 | WASD / 按住 Shift | 左侧摇杆 / 推过外圈 |
+| 调整视角 | 移动鼠标 | 滑动右侧空白区域 |
+| 轻斩 / 重击 | 点击 / 按住鼠标左键 | 点击 / 按住「斩」 |
+| 格挡 / 弹反 | 鼠标右键 | 格 |
+| 闪避 | Space | 闪 |
+| 锁定 | Q 或 Tab | 锁 |
+| 剑气 | E | 气 |
+| 拔剑 / 收剑 | F | 剑 |
+| 暂停、切换章节或画质 | Esc | 右上角暂停键 |
+
+手机和平板建议横屏游玩。如果画面卡顿，可以在暂停菜单中把画质调到「流畅」。
+
+## 社区交流
+
+欢迎加入永久 QQ 群 **51arena免费游戏**，交流打法、反馈问题，或一起讨论游戏开发。用 QQ 扫描下方二维码，也可以直接搜索群号 **1130184126**。
+
+<img src="docs/media/qq-group.png" alt="51arena免费游戏 QQ 群二维码，群号 1130184126" width="285">
+
+想玩更多免费小游戏？访问 [51arena.com · F小游戏](https://www.51arena.com/)，挑选喜欢的游戏，直接在浏览器里开玩。
+
+## 本地开发
+
+项目使用 Three.js 和 WebGL 渲染，使用 Vite 构建。建议使用 Node.js 22.12 或更高版本。
+
+```bash
+git clone https://github.com/arnehuo2/swordsman-soul.git
+cd swordsman-soul
 npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:5173/ 即可试玩。运行 `npm test` 检查玩法逻辑，运行 `npm run build` 生成 `dist/`。如需发布，可在配置好 GitHub Pages 后手动运行 `Deploy to GitHub Pages` 工作流。
+打开 [本地试玩页](http://127.0.0.1:5173/)。游戏入口在 [src/main.js](src/main.js)，修改系统之间的交互前可查阅[接口约定](CONTRACTS.md)，调整场景或角色时可参考[美术指南](docs/BIBLE.md)。
 
----
+- `npm test` 运行无头玩法测试，覆盖角色动作、敌人 AI、战斗判定和触屏输入。
+- `npm run build` 将静态站点生成到 `dist/`。
+- `npm run preview` 在本地预览构建结果。
 
-<div align="center">
+线上试玩页由本仓库的 [Deploy to GitHub Pages 工作流](https://github.com/arnehuo2/swordsman-soul/actions/workflows/pages.yml) 手动发布。
 
-# 长风 · Long Wind
+## 致谢与许可
 
-**一个在浏览器里运行的实时武侠动作游戏 —— 全部代码由 Claude Opus 5.5 编写，第一版在一天一夜里完成**
+感谢 [jbang2004](https://github.com/jbang2004) 开源《长风》。本仓库保留了上游提交历史及版权声明。
 
-*A real-time wuxia action game in the browser. Every line of code written by Claude Opus 5.5 — the first playable version in about a day.*
-
-<img src="docs/media/steppe.jpg" width="100%" alt="第一章 长风：黄昏草原">
-
-<img src="docs/media/bamboo.jpg" width="49.5%" alt="第二章 竹林夜雨"> <img src="docs/media/town.jpg" width="49.5%" alt="第三章 长街灯火">
-
-</div>
-
----
-
-## 这是什么
-
-一名剑客，三章旅程，纯 three.js / WebGL，打开网页就能玩，不需要安装。
-
-| 章 | 场景 | Boss |
-|---|---|---|
-| 一 · 长风 | 黄昏逆光的金色草原，风吹草浪，孤树与石碑 | 断刀客 |
-| 二 · 竹林夜雨 | 雨夜竹林，闪电、积水倒影、石灯笼 | 夜枭（会隐身闪现的刺客） |
-| 三 · 长街灯火 | 江南古镇长街，五百盏灯笼，河道石桥，会惊慌躲避的市民 | 寒山客 · 戏台前决战 |
-
-战斗：轻重连击、格挡与完美弹反、闪避无敌帧、架势崩溃与处决、剑气、击飞击倒、锁定、弓手/盾兵/枪兵/刺客等不同敌人。
-
-## 它是怎么做出来的
-
-**我没有写代码。** 我只用中文向 Claude Code（Opus 5.5）描述想要什么、试玩、提意见；设计、编码、调试、测试、性能优化都由 AI 完成。Opus 5.5 作为总负责，把工作拆给多个并行的子代理（地形、草、天空、角色、战斗、音频、UI……），用一份接口契约（[CONTRACTS.md](CONTRACTS.md)）和美术圣经（[docs/BIBLE.md](docs/BIBLE.md)）让它们协同，再亲自集成、截图验收、返工。
-
-**真实时间线**（北京时间，来自会话记录）：
-
-| 时间 | 进展 |
-|---|---|
-| 9/24 17:29 | 第一条提示："用 three.js 参考这个网站的视觉效果，实现一个剑客在草原上战斗的游戏，要求极致的逼真，极致的美学设计" |
-| 9/24 晚 | 草原、草浪、天空、后期管线、程序化角色、战斗系统、敌人波次 —— 第一个可玩版本 |
-| 9/24 深夜 – 9/25 凌晨 | 反复打磨剑客动作；从一段中国剑演示视频中提取姿态做动作捕捉并重定向到骨骼 |
-| 9/25 上午 | 用 Tripo AI 生成角色模型与动画并接入；跳斩、空中翻滚斜劈等招式；第一轮性能优化；敌人模型 |
-| 9/25 中午 | 打击感：顿帧、震屏、方向受击、击飞击倒、合成打击音效和喊杀声；逐个角色排查不自然动作 |
-| 9/25 下午 | 画质档位、TAA 超分辨率、找出 GC 卡顿根因；关卡系统 + 第二章「竹林夜雨」+ Boss 夜枭 |
-| 9/25 21:12 | 第三章「长街灯火」：古镇、河道、市民 AI，第一版完成 |
-| 9/26 上午 | 开源，部署在线试玩 |
-| 9/27 凌晨 – 上午 | 接入 Mixamo 动作捕捉（主角、全部敌人、市民）；手臂与手腕的解剖修正、空中脚型；手机 / 平板触屏操作 |
-
-第一版合计墙钟约 **28 小时**，其中 AI 实际工作约 **19 小时**；之后仍在继续打磨。
-
-**一些数字**
-
-- 约 **38,000 行** JavaScript / GLSL，151 个源文件，只有一个运行时依赖（three.js）
-- **没有一个音频文件**：音乐、打击声、雨声、雷声、人声、市井喧哗全部用 WebAudio 实时合成
-- 地形、草、竹林、古镇建筑、天气、市民都是程序化生成
-- 角色动作以 Mixamo 动作捕捉为主：AI 把动作转换、重定向到骨骼，再用 IK 修正手臂、手腕和脚步；部分招式是程序化关键帧
-- 30 项无头玩法测试（`npm test`）
-
-**AI 自己查出来的几个有意思的问题**
-
-- *所有敌人一起闪白*：多个敌人共用同一份 GLB 材质，一个被打中，全部变白。改成每个角色克隆材质。
-- *打起来就卡顿*：追到根因是 V8 —— three.js 的矩阵数组在加载 GLB 时被"泛化"成通用数组，之后每次矩阵乘法都在分配 HeapNumber，每秒约 80 MB 垃圾。把矩阵存储换成 Float64Array 后分配量降到原来的约 1/4（见 [src/core/matrixFix.js](src/core/matrixFix.js)）。
-- *枪兵横扫时枪头插进地里*：两个关键帧方向夹角超过 110°，插值走了"近路"穿过地面。重写了起手方向。
-
-**人做了什么**：提出方向和审美要求、试玩并指出哪里不自然、录了一段参考视频、登录 Tripo 账号并授权 AI 使用额度、登录 Mixamo 账号供 AI 下载动作。
-
-## 操作
-
-| 键 | 动作 | | 键 | 动作 |
-|---|---|---|---|---|
-| WASD | 移动 | | 鼠标左键 | 斩（按住：重击） |
-| 鼠标 | 视角 | | 鼠标右键 | 格挡（命中瞬间：弹反） |
-| Space | 闪避 | | Shift | 疾跑 |
-| Q / Tab | 锁定 | | E | 剑气 |
-| F | 拔剑 / 收剑 | | Esc | 暂停（可切换画质与章节） |
-
-**手机 / 平板**：触屏设备自动显示水墨风格的虚拟按键 —— 左手拇指在屏幕左侧任意位置按下即出现摇杆（推过外圈为疾跑），右侧空白处滑动转视角；右下角：斩（按住蓄力重击）、闪、格（命中瞬间按下弹反）、气、锁、剑，右上角暂停。建议横屏游玩。`?touch=1` 强制显示，`?touch=0` 关闭。
-
-**录屏模式**：`H` 隐藏界面 · `O` 环绕运镜 · `T` 慢动作。
-
-常用网址参数：`?level=steppe|bamboo|town` 选章 · `?demo=1` AI 自动战斗（适合录素材）· `?hud=0` 无界面 · `?q=low|med|high` 画质。
-
-## 本地运行
-
-```bash
-npm install
-npm run dev      # http://127.0.0.1:5173
-npm test         # 玩法测试
-npm run build    # 静态站点输出到 dist/
-```
-
-推荐桌面版 Chrome / Edge，独立显卡更佳；卡顿时在暂停菜单切到"流畅"。
-
-## 社区交流
-
-欢迎加入永久 QQ 群 **51arena免费游戏**，分享通关技巧、反馈游戏问题，或聊聊如何参与二次开发。
-
-用 QQ 扫描下方二维码，或搜索群号 **1130184126** 加入。
-
-<img src="docs/media/qq-group.png" alt="51arena免费游戏 QQ 群二维码，群号 1130184126" width="285">
-
----
-
-## English
-
-**Long Wind** is a third-person wuxia action game running in the browser (three.js / WebGL, no install). Three chapters — a golden-hour steppe, a bamboo forest in a night storm, and a lantern-lit canal town full of townsfolk who scatter when swords are drawn — with light/heavy combos, parries, dodges, posture breaks and executions, launches and knockdowns, and five enemy types plus bosses.
-
-**No human wrote the code.** The author described what they wanted in Chinese, played the builds, and gave feedback; Claude Opus 5.5 in Claude Code did the design, code, debugging, tests and performance work, coordinating parallel sub-agents through an interface contract ([CONTRACTS.md](CONTRACTS.md)) and an art bible ([docs/BIBLE.md](docs/BIBLE.md)). From the first prompt (Sep 24, 17:29 CST) to the third chapter (Sep 25, 21:12 CST): ~28 hours wall clock, ~19 hours of active agent time for the first version; polishing continued afterwards (motion capture, anatomical arm fixes, touch controls).
-
-- ~38k lines of JS/GLSL in 151 files; one runtime dependency (three.js)
-- Zero audio files: music, impacts, rain, thunder, voices and crowd noise are synthesized live with WebAudio
-- Terrain, grass, bamboo, the town, weather and townsfolk are procedural
-- Character motion is mostly Adobe Mixamo motion capture, converted and retargeted by the agent, with IK fixes for arms, wrists and feet; some moves are procedural keyframes
-- Character models were generated with Tripo AI (see [CREDITS.md](CREDITS.md))
-
-**Phones and tablets** get on-screen ink-brush controls: a floating left thumb-stick (push past the rim to sprint), drag on the right to look, and a fan of 斩 strike (hold: heavy) · 闪 dodge · 格 block/parry · 气 sword qi · 锁 lock · 剑 draw buttons; landscape recommended (`?touch=1` forces them, `?touch=0` hides them).
-
-**Record mode:** `H` hides the HUD, `O` orbit camera, `T` slow motion. URL: `?level=steppe|bamboo|town`, `?demo=1` (AI plays), `?hud=0`, `?q=low|med|high`.
-
-## License
-
-Source code: [MIT](LICENSE). Third-party assets keep their own licenses — the Poly Haven textures/models are CC0; the character models in `public/assets/models/` (generated with Tripo AI) and the motion capture in `public/assets/anims/mixamo.glb` (from Adobe Mixamo) are **not** MIT-licensed. See [CREDITS.md](CREDITS.md).
-
-源代码采用 MIT 协议；角色模型（Tripo AI 生成）和动作捕捉（Adobe Mixamo）不在 MIT 范围内，请勿单独提取或再分发，详见 [CREDITS.md](CREDITS.md)。
+源码采用 [MIT 许可证](LICENSE)。第三方素材遵循各自的授权条款，Tripo AI 角色模型和 Adobe Mixamo 动画不在 MIT 许可范围内，请勿单独提取或再分发。详见[素材来源与授权说明](CREDITS.md)。
