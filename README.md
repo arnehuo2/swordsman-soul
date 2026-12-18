@@ -2,7 +2,7 @@
 
 **本项目使用 OpenAI Codex 进行二次开发。** 本仓库从 [jbang2004/long-wind（长风）](https://github.com/jbang2004/long-wind) 的[提交 `2f0755c`](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 起步，游戏的三章场景、战斗系统和触屏操作均来自上游。后续开发在 [arnehuo2/swordsman-soul](https://github.com/arnehuo2/swordsman-soul) 独立进行。
 
-[▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [操作指南](#操作指南) · [本地开发](#本地开发) · [加入永久 QQ 群](#社区交流)
+[▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [操作指南](#操作指南) · [51arena F小游戏](#51arena-f小游戏) · [本地开发](#本地开发) · [加入永久 QQ 群](#社区交流)
 
 从黄昏的草原出发，穿过雨夜竹林，最后在江南长街的戏台前决战。Swordsman Soul 是一款第三人称武侠动作游戏，电脑和手机浏览器都能直接玩。
 
@@ -36,13 +36,21 @@
 
 手机和平板建议横屏游玩。如果画面卡顿，可以在暂停菜单中把画质调到「流畅」。
 
+## 51arena F小游戏
+
+打完长街灯火，想换个节奏？在 [51arena.com · F小游戏](https://www.51arena.com/) 上，你可以去[《四季农场》](https://www.51arena.com/game/967)打理农田，在[《模拟小城市》](https://www.51arena.com/game/966)规划街区，或开一局[《跑跑卡丁车》](https://www.51arena.com/game/956)。这些小游戏都能在浏览器里直接玩，无需下载安装。
+
+[![51arena F小游戏首页，展示游戏搜索、分类、随机来一局和两排热门推荐](docs/media/51arena-home.jpg)](https://www.51arena.com/)
+
+- **找一款新游戏**　按「休闲益智」「复古怀旧」等分类浏览，也可以点「随机来一局」，让平台帮你选。
+- **重温经典**　在「模拟器」专区切换 FC 红白机和街机游戏，找找小时候玩过的作品。
+- **挑战排行榜**　登录后可以存档、上榜。想刷新纪录时，可以先看游戏视频和攻略，再挑战最高分或通关关卡数。
+
 ## 社区交流
 
 欢迎加入永久 QQ 群 **51arena免费游戏**，交流打法、反馈问题，或一起讨论游戏开发。用 QQ 扫描下方二维码，也可以直接搜索群号 **1130184126**。
 
 <img src="docs/media/qq-group.png" alt="51arena免费游戏 QQ 群二维码，群号 1130184126" width="285">
-
-想玩更多免费小游戏？访问 [51arena.com · F小游戏](https://www.51arena.com/)，挑选喜欢的游戏，直接在浏览器里开玩。
 
 ## 本地开发
 
