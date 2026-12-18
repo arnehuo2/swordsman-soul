@@ -73,8 +73,8 @@ export default async function (app) {
   const audio = await tryImport('../audio/audio.js', 'createAudio', app);
   try {
     await Promise.race([
-      Promise.all([hud.ready, document.fonts.load('64px "Ma Shan Zheng"', '长风天苍野茫第一回风起草动剑鸣终歇继续重来招式声十步杀人千里不留行事了拂衣去深藏身与名萧兮易水寒壮士复还寒山客气危破'),
-        document.fonts.load('400 20px "Noto Serif SC"', '天苍苍野茫茫点击启程第一回行斩格闪锁气剑歇用时斩敌识破'), document.fonts.load('italic 400 16px "Cormorant Garamond"', 'LONG WIND')]),
+      Promise.all([hud.ready, document.fonts.load('64px "Ma Shan Zheng"', '剑魂天苍野茫第一回风起草动剑鸣终歇继续重来招式声十步杀人千里不留行事了拂衣去深藏身与名萧兮易水寒壮士复还寒山客气危破'),
+        document.fonts.load('400 20px "Noto Serif SC"', '天苍苍野茫茫点击启程第一回行斩格闪锁气剑歇用时斩敌识破'), document.fonts.load('italic 400 16px "Cormorant Garamond"', 'SWORDSMAN SOUL')]),
       new Promise((r) => setTimeout(r, 8000)),
     ]);
   } catch { /* ignore */ }
@@ -199,7 +199,7 @@ export default async function (app) {
 async function brushGallery(app) {
   // every HUD brush texture, as the HUD builds them, over a golden-hour gradient (ink colour = HUD cream)
   const { strokeTex, ensoTex, splatTex, washTex, sealTex, toURL } = await import('../ui/brush.js');
-  await document.fonts.load('900 64px "Noto Serif SC"', '长风剑气破');
+  await document.fonts.load('900 64px "Noto Serif SC"', '剑魂气破');
   const root = document.getElementById('hud');
   root.style.cssText += ';background:linear-gradient(180deg,#c9a46a,#6f5a36 60%,#2b2419);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px 28px;padding:28px;pointer-events:auto';
   const add = async (c, bg = '#e8d3ad', w = '100%', label = '') => {
@@ -219,7 +219,7 @@ async function brushGallery(app) {
   await add(ensoTex({ size: 192, seed: 8, sweep: 0.86, start: -1.4, thick: 0.06, dry: 0.65 }), undefined, '35%', 'enso2');
   await add(splatTex({ size: 256, seed: 5 }), '#b8322a', '35%', 'splat');
   await add(washTex({ w: 256, h: 128, seed: 9 }), '#000', '60%', 'wash');
-  const im = document.createElement('img'); im.src = await toURL(sealTex({ text: '长风', h: 192 })); im.style.width = '90px'; root.appendChild(im);
+  const im = document.createElement('img'); im.src = await toURL(sealTex({ text: '剑魂', h: 192 })); im.style.width = '90px'; root.appendChild(im);
   app.progress(1, '');
   await app.ready();
 }

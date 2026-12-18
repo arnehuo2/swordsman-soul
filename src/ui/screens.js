@@ -13,8 +13,8 @@ export const WAVES = [
   { tt: '云散', en: 'The clouds part' },
   { tt: '雁回', en: 'The geese return' },
 ];
-export const BOSS_WAVE = { no: '终回', tt: '长风', en: 'The long wind' };
-export const WAVE_EN = { 风起: 'The wind rises', 草动: 'The grass stirs', 剑鸣: 'The sword sings', 云散: 'The clouds part', 长风: 'The long wind', 雁回: 'The geese return', 风定: 'The field falls still' };
+export const BOSS_WAVE = { no: '终回', tt: '剑魂', en: 'Swordsman Soul' };
+export const WAVE_EN = { 风起: 'The wind rises', 草动: 'The grass stirs', 剑鸣: 'The sword sings', 云散: 'The clouds part', 剑魂: 'Swordsman Soul', 雁回: 'The geese return', 风定: 'The field falls still' };
 
 // Default boss names by enemy kind (director may send its own via enemy:spawn {name, sub}).
 export const BOSS_NAMES = {
@@ -90,8 +90,8 @@ ${FILTERS}
 
 <div class="scr title">
   <div class="shade"></div>
-  <div class="col"><div class="tt">长风</div><div class="tg">天苍苍 · 野茫茫</div><img class="seal" alt=""></div>
-  <div class="en"><b>LONG WIND</b><i>the wind arrives before the blade</i></div>
+  <div class="col"><div class="tt"><span>剑</span><span>魂</span></div><div class="tg">天苍苍<br>·<br>野茫茫</div><img class="seal" alt=""></div>
+  <div class="en"><b>SWORDSMAN SOUL</b><i>the wind arrives before the blade</i></div>
   <div class="go"><div class="ln m"></div><div class="t"><b>点击 · 启程</b><i>click to begin</i></div><div class="ln r m"></div></div>
 </div>
 

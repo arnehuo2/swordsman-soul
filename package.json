@@ -1,7 +1,7 @@
 {
-  "name": "long-wind",
+  "name": "swordsman-soul",
   "version": "1.0.0",
-  "description": "长风 Long Wind — a real-time wuxia action game in three.js, built by Claude Opus 5.5 in about a day",
+  "description": "剑魂 · Swordsman Soul — a browser-based wuxia action game developed with OpenAI Codex",
   "main": "src/main.js",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "game",
     "wuxia",
     "ai-generated",
-    "claude"
+    "codex"
   ],
   "author": "",
   "license": "MIT",

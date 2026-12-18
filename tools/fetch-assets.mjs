@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const UA = { 'User-Agent': 'wuxia-grassland-dev' };
+const UA = { 'User-Agent': 'swordsman-soul-dev' };
 const OUT = path.resolve('public/assets/ph');
 
 const TEXTURES = {

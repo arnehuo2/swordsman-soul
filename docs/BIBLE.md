@@ -1,18 +1,11 @@
-# 风过草原 · Wind over the Steppe — Art & Tech Bible
+# 剑魂 · Swordsman Soul — Art & Tech Bible
 
-Spec for a three.js (r186, already in `node_modules`, Vite, ES modules) action game: **a lone wuxia swordsman (剑客) fights
-bandits on a vast golden-hour grassland**, with photographic golden-hour light and ink-painting depth, aiming to match or beat
-the reference "Sakura River Valley" (valley.mengto.here.now). Everything below comes from the six teardown notes
-(`post-pipeline.md`, `sky-lighting.md`, `terrain-materials.md`, `vegetation-wind.md`, `water-fx-weather.md`,
-`characters-camera.md`), verified against the reference bundle and three r186 sources.
+The game follows a Chinese wuxia swordsman wielding a straight double-edged jian.
+The opening chapter combines golden-hour lighting on the steppe with the depth of ink painting.
+See [CONTRACTS.md](../CONTRACTS.md) for the current module structure and interfaces.
 
-**How to use this document.** Parallel implementers own the modules in Appendix A and must honour the shared contracts in §0.
 Numbers are starting values to tune against the acceptance checklist in Appendix C. Where the text says **MUST**, other modules
 depend on it. All colours are **linear** floats unless marked sRGB. Units are metres, seconds and radians, with Y up.
-
-> Protagonist: the user wrote 剑客 and the package is `wuxia-grassland`, so the canonical hero is a **Chinese wuxia swordsman
-> with a jian** (straight double-edged sword). The generated brief also said "samurai/ronin". A katana ronin is only a
-> reskin: blade mesh, two-handed grip IK (§7.4), and a straw kasa instead of the douli.
 
 ---
 

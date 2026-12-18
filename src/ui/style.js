@@ -203,20 +203,24 @@ export const HUD_CSS = /* css */`
   radial-gradient(ellipse 60% 85% at 76% 46%, rgba(8,7,5,.58), rgba(8,7,5,.2) 55%, transparent 80%),
   linear-gradient(180deg, rgba(8,7,5,.28), transparent 26%, transparent 64%, rgba(8,7,5,.55)); }
 .wx .title .col { position: absolute; right: 16%; top: 50%; transform: translateY(-52%); display: flex; flex-direction: row-reverse; align-items: flex-start; gap: clamp(10px, 1.6vw, 26px); }
-.wx .title .tt { writing-mode: vertical-rl; font-family: var(--f-brush); font-size: clamp(110px, 17vh, 230px); line-height: 1; letter-spacing: .02em; color: var(--ink-hi);
+.wx .title .tt { display: flex; flex-direction: column; align-items: center; gap: .02em; font-family: var(--f-brush); font-size: min(17vh, 32vw, 230px); line-height: 1; letter-spacing: .02em; color: var(--ink-hi);
   text-shadow: 0 6px 40px rgba(0,0,0,.35); filter: url(#wx-ink-live);
   -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%); mask-image: linear-gradient(180deg, #000 42%, transparent 58%);
   -webkit-mask-size: 100% 260%; mask-size: 100% 260%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 .wx .title.on .tt { animation: wx-wipev 2.4s var(--ease-brush) .4s forwards; }
-.wx .title .tg { writing-mode: vertical-rl; margin-top: clamp(26px, 5vh, 70px); font: 400 clamp(15px, 1.9vh, 22px)/1.9 var(--f-serif); letter-spacing: .55em; color: var(--ink); opacity: 0; }
+.wx .title .tg { width: 1em; text-align: center; word-break: break-all; margin-top: min(4vh, 60px); font: 400 clamp(10px, 2.5vh, 22px)/1.45 var(--f-serif); color: var(--ink); opacity: 0; }
 .wx .title.on .tg { animation: wx-rise 1.6s var(--ease-ink) 1.8s forwards; }
-.wx .title .seal { width: clamp(30px, 3.6vh, 46px); margin-top: clamp(150px, 26vh, 320px); opacity: 0; transform: scale(1.6) rotate(-8deg); }
+.wx .title .seal { width: clamp(30px, 3.6vh, 46px); margin-top: min(26vh, 320px); opacity: 0; transform: scale(1.6) rotate(-8deg); }
 .wx .title.on .seal { animation: wx-stamp .5s cubic-bezier(.5,0,.7,1.4) 2.6s forwards; }
-.wx .title .en { position: absolute; right: 16%; bottom: calc(50% - clamp(170px, 26vh, 330px)); transform: translateX(8%); text-align: right; opacity: 0; }
+.wx .title .en { position: absolute; right: 16%; top: 71%; transform: translateX(8%); text-align: right; opacity: 0; }
 .wx .title.on .en { animation: wx-rise 1.6s var(--ease-ink) 2.2s forwards; }
-.wx .title .en b { display: block; font: 600 clamp(15px, 1.3vw, 22px)/1 var(--f-latin); letter-spacing: .62em; color: var(--ink); }
+.wx .title .en b { display: block; font: 600 clamp(15px, 1.3vw, 22px)/1 var(--f-latin); letter-spacing: .32em; white-space: nowrap; color: var(--ink); }
 .wx .title .en i { display: block; margin-top: 10px; font: italic 400 clamp(12px, 1vw, 16px)/1 var(--f-latin); letter-spacing: .24em; color: var(--ink-dim); }
-.wx .title .go { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; opacity: 0; white-space: nowrap; }
+.wx .title .go { position: absolute; left: 0; right: 0; justify-content: center; bottom: 9vh; display: flex; align-items: center; gap: 18px; opacity: 0; white-space: nowrap; }
+@media (max-height: 500px) {
+  .wx .title .en i { display: none; }
+  .wx .title .go { bottom: 5vh; }
+}
 .wx .title.on .go { animation: wx-rise 1.4s var(--ease-ink) 3.1s forwards; }
 .wx .title .go .ln { width: clamp(50px, 7vw, 120px); height: 10px; background: var(--ink); opacity: .6; -webkit-mask-image: var(--t-thin); mask-image: var(--t-thin); }
 .wx .title .go .ln.r { transform: scaleX(-1); }

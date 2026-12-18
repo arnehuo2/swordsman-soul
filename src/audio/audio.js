@@ -1,4 +1,4 @@
-// Audio: fully synthesised WebAudio for 长风 (bible §7.5). No files: every sound is built from noise, oscillators,
+// Audio: fully synthesised WebAudio for 剑魂 (bible §7.5). No files: every sound is built from noise, oscillators,
 // Karplus–Strong strings and a generated valley reverb. Subscribes to the bus only; reads the wind from G.
 // Owner: audio (U).
 //

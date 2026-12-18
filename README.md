@@ -1,12 +1,12 @@
-# Swordsman Soul
+# 剑魂 · Swordsman Soul
 
-**本项目使用 OpenAI Codex 进行二次开发。** 本仓库从 [jbang2004/long-wind（长风）](https://github.com/jbang2004/long-wind) 的[提交 `2f0755c`](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 起步，游戏的三章场景、战斗系统和触屏操作均来自上游。后续开发在 [arnehuo2/swordsman-soul](https://github.com/arnehuo2/swordsman-soul) 独立进行。
+**本项目使用 OpenAI Codex 进行二次开发。** 本仓库从 [jbang2004/long-wind](https://github.com/jbang2004/long-wind) 的[提交 `2f0755c`](https://github.com/jbang2004/long-wind/tree/2f0755c275ecfc43472fdcab95c6f30922493926) 起步，游戏的三章场景、战斗系统和触屏操作均来自上游。后续开发在 [arnehuo2/swordsman-soul](https://github.com/arnehuo2/swordsman-soul) 独立进行。
 
 [▶ 在线试玩](https://arnehuo2.github.io/swordsman-soul/) · [操作指南](#操作指南) · [51arena F小游戏](#51arena-f小游戏) · [本地开发](#本地开发) · [加入永久 QQ 群](#社区交流)
 
-从黄昏的草原出发，穿过雨夜竹林，最后在江南长街的戏台前决战。Swordsman Soul 是一款第三人称武侠动作游戏，电脑和手机浏览器都能直接玩。
+从黄昏的草原出发，穿过雨夜竹林，最后在江南长街的戏台前决战。《剑魂》是一款第三人称武侠动作游戏，电脑和手机浏览器都能直接玩。
 
-<img src="docs/media/steppe.jpg" width="100%" alt="第一章长风，剑客站在黄昏的草原上">
+<img src="docs/media/steppe.jpg" width="100%" alt="第一章剑魂，剑客站在黄昏的草原上">
 
 <img src="docs/media/bamboo.jpg" width="49.5%" alt="第二章竹林夜雨"> <img src="docs/media/town.jpg" width="49.5%" alt="第三章长街灯火">
 
@@ -14,7 +14,7 @@
 
 | 试玩入口 | 场景 | 首领 |
 | --- | --- | --- |
-| [第一章 · 长风](https://arnehuo2.github.io/swordsman-soul/?level=steppe) | 夕阳下的草原、孤树与石碑 | 断刀客 |
+| [第一章 · 剑魂](https://arnehuo2.github.io/swordsman-soul/?level=steppe) | 夕阳下的草原、孤树与石碑 | 断刀客 |
 | [第二章 · 竹林夜雨](https://arnehuo2.github.io/swordsman-soul/?level=bamboo) | 雷雨中的竹林、水洼与石灯笼 | 会隐身闪现的夜枭 |
 | [第三章 · 长街灯火](https://arnehuo2.github.io/swordsman-soul/?level=town) | 灯笼映照的古镇、石桥与戏台 | 寒山客 |
 
@@ -73,6 +73,6 @@ npm run dev
 
 ## 致谢与许可
 
-感谢 [jbang2004](https://github.com/jbang2004) 开源《长风》。本仓库保留了上游提交历史及版权声明。
+感谢上游作者 jbang2004 开源原作。本仓库保留了上游提交历史及版权声明。
 
 源码采用 [MIT 许可证](LICENSE)。第三方素材遵循各自的授权条款，Tripo AI 角色模型和 Adobe Mixamo 动画不在 MIT 许可范围内，请勿单独提取或再分发。详见[素材来源与授权说明](CREDITS.md)。

@@ -113,8 +113,8 @@ export const BANNERS = [
   { t: '油', bg: '#ded2b0', fg: '#1b120c', edge: '#b88834' },
   { t: '糕', bg: '#a3262a', fg: '#fbeccd', edge: '#fbeccd' },
 ];
-export const COUPLET = ['一曲長風吹古渡', '滿街燈火照歸人'];
-export const PLAQUES = ['長街燈火', '風物清嘉', '聲遏行雲', '長風古鎮'];
+export const COUPLET = ['一曲笛聲傳古渡', '滿街燈火照歸人'];
+export const PLAQUES = ['長街燈火', '風物清嘉', '聲遏行雲', '劍魂古鎮'];
 export const SIGNS = ['陳記茶莊', '萬和酒家', '回春堂', '錦繡綢莊', '德昌米行', '聚福樓', '清風客棧', '老街麵館'];
 export const LCHARS = ['福', '喜', '酒', '茶', '吉', '春', '壽', '燈'];
 

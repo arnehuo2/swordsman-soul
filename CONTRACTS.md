@@ -1,14 +1,9 @@
-# 长风 · Long Wind — architecture & contracts
-
-A lone wuxia swordsman (剑客: straight jian sword, conical bamboo douli hat, long layered robes with flowing
-sash ribbons) fights mountain bandits on a vast golden-hour grassland. three.js r186, WebGL2, plain JS ES modules, Vite.
-Goal: **extreme realism + extreme aesthetic polish**, matching or beating the reference `docs/ref/valley-*.png` (screenshots of a third-party site, kept out of the public repo)
-(the "Sakura River Valley" site). Art/tech spec: `docs/BIBLE.md` (read it). Reference technique notes (`docs/ref-notes/*.md`) were a local teardown of the reference and are not published.
+# 剑魂 · Swordsman Soul — architecture & contracts
 
 ## Running & verifying
 
-- Shared dev server: `http://127.0.0.1:5173` (already running; do NOT start another on 5173 — if it is down,
-  start it with `npx vite --port 5173 --strictPort --host 127.0.0.1` in the background).
+- Run `npm ci` and `npm run dev` to start Vite at `http://127.0.0.1:5173`.
+- Run `npm test` for gameplay tests and `npm run build` for the production build.
 - Scenes: `src/scenes/<name>.js` default-exports `async function (app)`; open with `?scene=<name>`.
   Build content, `app.add(system)`, then `await app.ready()` (precompiles shaders, removes the loader, sets `window.__ready`).
 - **Screenshot harness (real Apple GPU, headless Chrome):**
@@ -16,14 +11,13 @@ Goal: **extreme realism + extreme aesthetic polish**, matching or beating the re
   Then **Read the PNG to look at it.** It prints console errors + `app.stats()` (fps, draw calls, tris). Exit 2 = errors/not ready.
   `--eval` runs after ready, e.g. `--eval "__app.setView({pos:[3,2,6],target:[0,1,0]})"`. Scenes can expose more hooks on `window`.
   Harness runs at pixel ratio 1 and locks adaptive resolution. `?freeze` stops game time.
-- Iterate visually: screenshot → critique honestly against the bible + reference shots → improve. Several rounds.
 
-## Ownership (only edit files you own; create new files only inside your area)
+## Module map
 
 | key | area | owns |
 |---|---|---|
 | I | integrator | `index.html`, `src/main.js`, `src/core/app.js`, `globals.js`, `noise.js`, `assets.js`, `bus.js`, `wind.js`, `lamps.js`, `glsl.js`, `src/character/skeleton.js`, `src/scenes/full.js`, `src/scenes/sandbox.js`, `CONTRACTS.md`, `tools/*` |
-| R | post-processing | `src/core/pipeline.js`, `src/core/post*.js` (new pass files), `src/scenes/post.js` |
+| R | post-processing | `src/core/pipeline.js`, `src/core/post*.js`, `src/scenes/post.js` |
 | S | sky, lighting, shadows, atmosphere | `src/core/chunks.js`, `src/core/prelude*.js`, `src/core/atmosphere.js` (internals; keep API), `src/world/environment.js`, `src/world/sky*.js`, `src/world/shadows*.js`, `src/scenes/sky.js` |
 | W | world | `src/world/terrain*.js`, `src/world/ground*.js`, `src/world/texbake*.js`, `src/world/layout.js`, `src/world/mountains*.js`, `src/world/rocks*.js`, `src/world/props*.js`, `src/scenes/terrain.js` |
 | V | vegetation | `src/world/grass*.js`, `src/world/flora*.js`, `src/world/plumes*.js`, `src/world/flowers*.js`, `src/world/trees*.js`, `src/world/foliage*.js`, `src/world/interaction.js`, `src/scenes/grass.js` |
@@ -31,15 +25,12 @@ Goal: **extreme realism + extreme aesthetic polish**, matching or beating the re
 | A | animation | `src/character/animator.js`, `src/character/clips/**`, `src/character/ik*.js`, `src/scenes/anim.js` |
 | P | gameplay | `src/game/**` (input, camera, player, enemy, ai, combat, director, game.js), `src/scenes/combat.js` |
 | U | UI + audio | `src/ui/**`, `src/audio/**`, `src/scenes/ui.js` |
-| X | VFX | `src/fx/**`, `src/scenes/vfx.js` |
+| X | VFX | `src/fx/**` |
 
-If you need something from another area that doesn't exist yet, write a small local shim inside your own area and
-list the request under "REQUESTS" in your final report. Never edit someone else's file.
+## Art and implementation
 
-## BIBLE ↔ CONTRACTS reconciliation (read this)
-
-`docs/BIBLE.md` is the authority for **look, techniques and numbers**. This file is the authority for **file paths,
-ownership and APIs**. The bible's Appendix A module map is superseded as follows:
+Use `docs/BIBLE.md` for the visual direction and this file for paths and APIs.
+The module map in Appendix A has the following updates:
 `src/render/pipeline.js` → `src/core/pipeline.js` (R) · `src/render/shadows.js` → `src/world/shadows.js` (S) ·
 `src/core/env.js` → `src/world/environment.js` (S) · `src/core/prelude.glsl.js`, `chunks.js`, `patch.js` → S (`patchMaterial`
 stays exported from `core/atmosphere.js`) · `src/core/wind.js`, `lamps.js` → exist (I) · `src/core/time.js` → `app.time`
@@ -73,11 +64,10 @@ in their own files (`G.tFoo = { value }`) — never edit `globals.js`; report ad
 6. Units: meters, seconds, radians. +Y up. Characters face +Z locally. `yaw = 0` faces +Z; `yaw = π` faces -Z.
 7. three r186 notes: `PCFSoftShadowMap` is removed (use `PCFShadowMap`/`VSMShadowMap`); use `HDRLoader`
    (not RGBELoader); `renderer.compileAsync` exists; `import ... from 'three/addons/...'`.
-8. No new npm dependencies without a strong reason (then list it in REQUESTS). No external network at runtime except Google Fonts.
-9. Assets: Poly Haven CC0 in `public/assets/ph` via `core/assets.js` (`loadPBR(id)`, `loadModel(id)`, `loadHDR(id)`).
+8. Assets: Poly Haven CC0 in `public/assets/ph` via `core/assets.js` (`loadPBR(id)`, `loadModel(id)`, `loadHDR(id)`).
    Available ids: see `public/assets/ph/manifest.json`. Procedural generation is encouraged for everything else.
 
-## Core API (exists — integrator)
+## Core API
 
 `app` (`core/app.js`): `renderer, scene, camera, pipeline, world, time, G, params`, `add(sys)/remove(sys)`
 (sys: `{update?(dt,t,app,rawDt), lateUpdate?(dt,t,app,rawDt)}`), `progress(p,label)`, `ready()`, `setView({pos,target,fov})`,

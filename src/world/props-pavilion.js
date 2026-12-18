@@ -1,7 +1,7 @@
 // Hexagonal wayside pavilion 亭 (bible §4.6, CONTRACTS props): a stone terrace with steps, six faded-vermilion
 // columns on drum bases, blue-green architraves with a hanging fret, benches with outward-leaning backrests
 // (美人靠) on four sides, bracket arms, rafters under the eaves, and a concave hexagonal tiled roof (攒尖顶) whose
-// corners sweep up (翼角起翘), with curved hip ridges and a gourd finial. The name board 「長風亭」 hangs over the
+// corners sweep up (翼角起翘), with curved hip ridges and a gourd finial. The name board 「劍魂亭」 hangs over the
 // road-side entrance. Owner: world (W).
 //
 //   buildPavilion(atlas) → { geos: { stone, wood, tiles, ceramic, carved }, dims }
@@ -208,7 +208,7 @@ export function buildPavilion(atlas) {
       wood.push(beam(pt, pb, 0.065, 0.065, { part: 1 }));
     }
   }
-  // plaque over the +z entrance (carved atlas: lacquer board + gilded 長風亭)
+  // plaque over the +z entrance (carved atlas: lacquer board + gilded 劍魂亭)
   {
     const s = new THREE.Shape();
     const w = 1.12, h = 0.35;

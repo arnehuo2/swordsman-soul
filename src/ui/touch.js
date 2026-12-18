@@ -431,7 +431,7 @@ html.wx-touch, html.wx-touch body { -webkit-user-select: none; user-select: none
 .wx.touch .title .go { left: 0; right: 0; justify-content: center; }
 .wx.touch .end .go, .wx.touch .end .tr { left: 0; right: 0; margin-left: auto; margin-right: auto; }
 @media (max-height: 500px) and (orientation: landscape) {
-  /* a short landscape phone: 点击 · 启程 moves under the hero, clear of the LONG WIND lines under the column */
+  /* a short landscape phone: 点击 · 启程 moves under the hero, clear of the SWORDSMAN SOUL lines under the column */
   .wx.touch .title .go { left: calc(env(safe-area-inset-left) + 13%); right: auto; bottom: 7vh; }
   .wx.touch .end .tr { display: none; }            /* no room under the poem columns: the English makes way */
 }

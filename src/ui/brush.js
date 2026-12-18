@@ -228,7 +228,7 @@ export function washTex({ w = 256, h = 128, seed = 9, rim = 0.3, soft = 0.5 } = 
  * Vermilion seal (印). white = 白文 (characters carved out of the red), else 朱文 (red characters in a red frame).
  * Characters stack top-to-bottom; more than 2 characters use two columns read right-to-left.
  */
-export function sealTex({ text = '长风', w, h, seed = 2, white = true, color = '#b8322a', font = '"Noto Serif SC", serif', weight = 900 } = {}) {
+export function sealTex({ text = '剑魂', w, h, seed = 2, white = true, color = '#b8322a', font = '"Noto Serif SC", serif', weight = 900 } = {}) {
   const chars = [...text];
   const cols = chars.length <= 2 ? 1 : 2, rows = Math.ceil(chars.length / cols);
   h = h ?? 192; w = w ?? Math.round(h * (cols === 1 && rows === 2 ? 0.62 : 1));
